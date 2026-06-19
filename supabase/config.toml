@@ -1,0 +1,8 @@
+# Configuración mínima de Supabase para Bitácora.
+# El project_id lo ajusta `supabase link` cuando conectás tu proyecto.
+project_id = "bitacora"
+
+[functions.interpret]
+# Exigir sesión válida (JWT) para invocar la función. La función ADEMÁS verifica
+# el usuario en su código, como segunda barrera.
+verify_jwt = true

@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    /* Respeta el notch / barra inferior en iPhone Safari */
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Números siempre alineados y legibles (montos, totales) */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+}
+
+@layer components {
+  /* Botón primario grande — pensado para usar con el pulgar bajo el sol */
+  .btn-primary {
+    @apply flex w-full items-center justify-center gap-2 rounded-xl2 bg-accent
+      px-6 py-4 text-lg font-semibold text-white shadow-lift
+      transition active:scale-[0.98] active:bg-accent-ink
+      disabled:opacity-50 disabled:active:scale-100;
+  }
+
+  .btn-ghost {
+    @apply flex items-center justify-center gap-2 rounded-xl2 border border-line
+      bg-surface px-5 py-3 font-medium text-ink transition
+      active:scale-[0.98] active:bg-paper disabled:opacity-50;
+  }
+
+  .card {
+    @apply rounded-xl2 border border-line bg-surface shadow-card;
+  }
+
+  .field {
+    @apply w-full rounded-xl2 border border-line bg-surface px-4 py-4 text-lg
+      text-ink placeholder:text-muted focus:border-accent focus:outline-none
+      focus:ring-2 focus:ring-accent/20;
+  }
+}
+
+/* Oculta scrollbars sin perder el scroll (listas largas) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
